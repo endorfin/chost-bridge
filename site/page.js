@@ -81,6 +81,7 @@ async function go() {
       },
       onOnline(url) {
         at('page').href = url
+        at('address').textContent = new URL(url).hostname
         show('online')
       },
       stopped: () => mine !== run
