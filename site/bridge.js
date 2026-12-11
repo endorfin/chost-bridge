@@ -20,16 +20,20 @@ export class Problem extends Error {
 
 export const supported = () => 'serial' in navigator
 
-export async function loadFirmware() {
-  const [version, image] = await Promise.all([
-    fetch('firmware/version.txt'),
-    fetch('firmware/chost-bridge-setup.bin')
-  ])
-  if (!version.ok || !image.ok) throw new Problem('firmware')
-  return {
-    version: (await version.text()).trim(),
-    image: new Uint8Array(await image.arrayBuffer())
-  }
+const IMAGES = {
+  'ESP32-S3': 'chost-bridge-setup.bin',
+  'ESP32-C5': 'chost-bridge-esp32c5-setup.bin'
+}
+
+export async function loadVersion() {
+  const version = await fetch('firmware/version.txt')
+  if (!version.ok) throw new Problem('firmware')
+  return (await version.text()).trim()
+}
+
+async function loadImage(chip) {
+  const image = await fetch('firmware/' + IMAGES[chip]).catch(() => null)
+  return image?.ok ? new Uint8Array(await image.arrayBuffer()) : null
 }
 
 export const choosePort = () =>
@@ -56,7 +60,23 @@ function pieces(image, erase) {
 // "4MB" or "512KB", as esptool names it
 const bytes = (size) => parseInt(size) * (size.endsWith('MB') ? 1024 * 1024 : 1024)
 
-export async function flash(port, image, { erase, onStart, onProgress }) {
+const C5_WATCHDOG = 0x600b1c00
+
+async function restart(loader) {
+  if (loader.chip.CHIP_NAME !== 'ESP32-C5') {
+    await loader.transport.setDTR(false)
+    await loader.transport.setRTS(true)
+    await sleep(100)
+    return loader.transport.setRTS(false)
+  }
+  // After a reset over USB the C5 may hang in its boot ROM; its watchdog resets all of it.
+  await loader.writeReg(C5_WATCHDOG + 0x18, 0x50d83aa1)
+  await loader.writeReg(C5_WATCHDOG + 0x04, 2000)
+  await loader.writeReg(C5_WATCHDOG, 0xd0000102)
+  await sleep(600)
+}
+
+export async function flash(port, { erase, onStart, onProgress }) {
   const transport = new Transport(port, false)
   const silent = { clean() {}, write() {}, writeLine() {} }
   const loader = new ESPLoader({ transport, baudrate: 460800, terminal: silent })
@@ -67,10 +87,16 @@ export async function flash(port, image, { erase, onStart, onProgress }) {
       const busy = error.name === 'NetworkError' || error.name === 'InvalidStateError'
       throw new Problem(busy ? 'busy' : 'silent')
     }
+    const refuse = async (kind, detail) => {
+      await restart(loader).catch(() => {})
+      throw new Problem(kind, detail)
+    }
     const chip = loader.chip.CHIP_NAME
-    if (chip !== 'ESP32-S3') throw new Problem('chip', chip)
+    if (!IMAGES[chip]) await refuse('chip', chip)
+    const image = await loadImage(chip)
+    if (!image) await refuse('firmware')
     const size = await loader.detectFlashSize()
-    if (size && bytes(size) < image.length) throw new Problem('size', size.replace(/\D/, ' $&'))
+    if (size && bytes(size) < image.length) await refuse('size', size.replace(/\D/, ' $&'))
 
     const parts = pieces(image, erase)
     const total = parts.reduce((sum, { data }) => sum + data.length, 0)
@@ -89,7 +115,7 @@ export async function flash(port, image, { erase, onStart, onProgress }) {
         reportProgress: (index, written, size) =>
           onProgress(((before[index] + (written / size) * parts[index].data.length) / total) * 100)
       })
-      await loader.after('hard_reset')
+      await restart(loader)
     } catch {
       throw new Problem('lost')
     }

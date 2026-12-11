@@ -1,10 +1,10 @@
-import { choosePort, flash, follow, loadFirmware, Problem, supported } from './bridge.js'
+import { choosePort, flash, follow, loadVersion, Problem, supported } from './bridge.js'
 
 const PROBLEMS = {
   busy: 'Der Anschluss ist belegt. Schließ andere Programme, die den ESP benutzen.',
   silent:
     'Der ESP antwortet nicht. Halt BOOT gedrückt, drück kurz RESET, lass BOOT los und versuch es nochmal.',
-  chip: 'Die Brücke braucht einen ESP32-S3. Angeschlossen ist ein anderer Chip: ',
+  chip: 'Die Brücke braucht einen ESP32-S3 oder ESP32-C5. Angeschlossen ist ein anderer Chip: ',
   size: 'Die Brücke braucht 4 MB Speicher. Der angeschlossene ESP hat nur ',
   lost: 'Die Verbindung ist abgebrochen. Prüf das Kabel und versuch es nochmal.',
   firmware: 'Die Firmware ließ sich nicht laden. Prüf dein Internet.'
@@ -33,7 +33,6 @@ const at = (id) => document.getElementById(id)
 const icons = ['usb', 'load', 'wifi', 'link']
 let step = 0
 let run = 0
-let firmware
 
 function show(where) {
   // A failure leaves the steps where they were.
@@ -66,9 +65,8 @@ async function go() {
   }
   try {
     show('connecting')
-    firmware ??= await loadFirmware()
     at('progress').value = 0
-    await flash(port, firmware.image, {
+    await flash(port, {
       erase,
       onStart: () => show('writing'),
       onProgress: (percent) => (at('progress').value = percent)
@@ -97,9 +95,6 @@ async function go() {
 
 at('go').onclick = go
 show(supported() ? 'start' : 'unsupported')
-loadFirmware()
-  .then((loaded) => {
-    firmware = loaded
-    at('version').textContent = loaded.version
-  })
+loadVersion()
+  .then((version) => (at('version').textContent = version))
   .catch(() => {})
