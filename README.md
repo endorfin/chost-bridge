@@ -19,21 +19,20 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 
 ### 1. Firmware aufspielen
 
-1. Lade [`chost-bridge-setup.bin`](https://github.com/endorfin/chost-bridge/releases/latest/download/chost-bridge-setup.bin) herunter.
-2. Schließ den ESP32-S3 per USB an und öffne das [esptool im Browser](https://espressif.github.io/esptool-js/).
-3. Klick auf „Connect“, wähl die Datei mit der Adresse `0x0` und klick auf „Program“.
+1. Schließ den ESP32-S3 per USB an und öffne **[die Seite zum Aufspielen](https://endorfin.github.io/chost-bridge/)** in Chrome oder Edge.
+2. Klick auf „Aufspielen“ und wähl den ESP im Fenster des Browsers aus.
 
-Das löscht alles, was vorher auf dem Gerät war.
+War schon eine Brücke drauf, bleiben WLAN und Kopplungen erhalten.
 
 ### 2. Mit dem WLAN verbinden
 
-1. Starte den ESP neu und klick im esptool unter „Console“ auf „Start“. Dort steht eine Zeile mit `SETUP:`, darin der Name des Einrichtungs-WLANs (`CHOST-Bruecke-…`) und sein Kennwort.
-2. Verbinde dich mit diesem WLAN und öffne <http://192.168.4.1>.
+1. Die Seite zeigt dir Name und Kennwort eines WLANs, das die Brücke geöffnet hat. Verbinde dich damit.
+2. Öffne die Einrichtung unter <http://192.168.4.1>.
 3. Trag dein WLAN, das Kennwort und die Adresse des CHOST ein und klick auf „Speichern und neu starten“.
 
 ### 3. Koppeln
 
-1. Öffne die Seite der Brücke. Ihre Adresse zeigt dein Router unter `chost-bridge`.
+1. Öffne die Seite der Brücke. Steckt sie noch am Computer, zeigt dir die Seite zum Aufspielen einen Knopf dafür. Sonst steht ihre Adresse in deinem Router unter `chost-bridge`.
 2. Kopier dort die „Adresse für die Zeitnahme“ und trag sie in der App ein.
 3. Drück in der App und auf der Seite der Brücke auf „Koppeln“.
 4. Zeigen beide denselben Code, klick auf „Code stimmt, erlauben“.
@@ -53,5 +52,7 @@ Alle Versionen stehen unter [Releases](https://github.com/endorfin/chost-bridge/
 | „CHOST nicht gefunden“ | Prüf, ob der CHOST an ist und seine Adresse in den Einstellungen stimmt. |
 | „Kein Internet“ | Prüf deinen Router. |
 | Seite nicht erreichbar | Findet die Brücke 30 Sekunden lang kein WLAN, öffnet sie wieder das Einrichtungs-WLAN aus Schritt 2. |
+
+Ohne die Seite geht es auch mit dem [esptool](https://espressif.github.io/esptool-js/): [`chost-bridge-setup.bin`](https://github.com/endorfin/chost-bridge/releases/latest/download/chost-bridge-setup.bin) an Adresse `0x0` aufspielen. Das löscht WLAN und Kopplungen.
 
 Andere Probleme melde bitte als [Issue](https://github.com/endorfin/chost-bridge/issues).

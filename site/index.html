@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHOST-Brücke einrichten</title>
+    <meta
+      name="description"
+      content="Spiel die CHOST-Brücke im Browser auf deinen ESP32-S3: CHOST-Zeitnahme in jedem Browser."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="bridge" viewBox="0 0 24 24">
+        <path d="m10.2 6.3-3.9 3.9M7 12h10m-3.2 5.7 3.9-3.9" />
+        <circle cx="12" cy="4.5" r="2.5" />
+        <circle cx="4.5" cy="12" r="2.5" />
+        <circle cx="19.5" cy="12" r="2.5" />
+        <circle cx="12" cy="19.5" r="2.5" />
+      </symbol>
+      <symbol id="usb" viewBox="0 0 24 24">
+        <circle cx="10" cy="7" r="1" />
+        <circle cx="4" cy="20" r="1" />
+        <path d="M4.7 19.3 19 5M21 3l-3 1 2 2ZM9.26 7.68 5 12l2 5M10 14l5 2 3.5-3.5" />
+        <path d="m18 12 1-1 1 1-1 1Z" />
+      </symbol>
+      <symbol id="load" viewBox="0 0 24 24">
+        <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
+      </symbol>
+      <symbol id="wifi" viewBox="0 0 24 24">
+        <path
+          d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0"
+        />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="cable" viewBox="0 0 24 24">
+        <path
+          d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9M21 21v-2h-4M3 5V3h4v2a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1Z"
+        />
+      </symbol>
+      <symbol id="chip" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="9" y="9" width="6" height="6" rx="1" />
+        <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+      </symbol>
+    </svg>
+
+    <main>
+      <aside>
+        <div class="brand">
+          <svg aria-hidden="true"><use href="#bridge" /></svg>
+          CHOST-Brücke <span id="version" class="mute"></span>
+        </div>
+        <div>
+          <h1>Brücke einrichten</h1>
+          <p class="mute">Damit läuft die CHOST-Zeitnahme in jedem Browser.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="tile">
+              <svg aria-hidden="true"><use href="#usb" /></svg>
+            </div>
+            <b>Anschließen</b><span class="mute">ESP32-S3 per USB</span>
+          </li>
+          <li class="step">
+            <div class="tile">
+              <svg aria-hidden="true"><use href="#load" /></svg>
+            </div>
+            <b>Aufspielen</b><span class="mute">dauert etwa eine Minute</span>
+          </li>
+          <li class="step">
+            <div class="tile">
+              <svg aria-hidden="true"><use href="#wifi" /></svg>
+            </div>
+            <b>WLAN</b><span class="mute">Zugangsdaten eintragen</span>
+          </li>
+          <li class="step">
+            <div class="tile">
+              <svg aria-hidden="true"><use href="#link" /></svg>
+            </div>
+            <b>Koppeln</b><span class="mute">mit der App verbinden</span>
+          </li>
+        </ol>
+      </aside>
+
+      <div class="stack">
+        <section class="card stack" aria-live="polite">
+          <div>
+            <h2 id="title"></h2>
+            <p id="note" class="mute"></p>
+          </div>
+          <ul class="needs" data-at="start unsupported">
+            <li>
+              <svg aria-hidden="true"><use href="#chip" /></svg>ESP32-S3 mit mindestens 4 MB
+              Speicher
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#cable" /></svg>USB-Kabel, das auch Daten überträgt
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#globe" /></svg>Chrome oder Edge am Computer
+            </li>
+          </ul>
+          <p id="problem" class="warn" data-at="failed"></p>
+          <progress id="progress" max="100" data-at="writing" aria-label="Fortschritt"></progress>
+          <progress data-at="connecting booting" aria-label="Bitte warten"></progress>
+          <button id="go" type="button" data-at="start failed"></button>
+          <label class="check" data-at="start">
+            <input id="erase" type="checkbox" />WLAN und Kopplungen löschen, falls schon eine Brücke
+            drauf ist
+          </label>
+          <dl class="login" data-at="setup">
+            <div>
+              <dt>WLAN</dt>
+              <dd id="ssid"></dd>
+            </div>
+            <div>
+              <dt>Kennwort</dt>
+              <dd id="password"></dd>
+            </div>
+          </dl>
+          <p class="mute" data-at="setup">
+            Öffne danach die Einrichtung und trag dein eigenes WLAN und die Adresse des CHOST ein.
+          </p>
+          <a class="button" href="http://192.168.4.1" target="_blank" data-at="setup"
+            >Einrichtung öffnen</a
+          >
+          <a id="page" class="button" target="_blank" data-at="online">Seite der Brücke öffnen</a>
+        </section>
+        <footer>
+          <a href="https://github.com/endorfin/chost-bridge#readme">Anleitung</a>
+          <a href="https://github.com/endorfin/chost-bridge/releases">Versionen</a>
+          <a href="https://carrera-hybrid-racing-club.de">Carrera Hybrid Racing Club</a>
+        </footer>
+      </div>
+    </main>
+    <noscript>Zum Aufspielen braucht die Seite JavaScript.</noscript>
+  </body>
+</html>
