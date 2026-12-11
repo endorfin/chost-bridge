@@ -10,7 +10,7 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 
 ## Was du brauchst
 
-- einen ESP32-S3 oder ESP32-C5 mit mindestens 4 MB Speicher, zum Beispiel den Seeed Studio XIAO ESP32-C5. Der braucht die beiliegende Antenne, ohne sie findet er kein WLAN.
+- einen ESP32-S3 oder ESP32-C5 mit mindestens 4 MB Speicher, zum Beispiel den Seeed Studio XIAO ESP32-C5.
 - ein USB-Kabel, das auch Daten überträgt
 - einen Computer mit Chrome oder Edge, nur zum Aufspielen
 - den CHOST im selben WLAN (2,4 GHz)
