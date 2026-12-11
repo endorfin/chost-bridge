@@ -2,7 +2,7 @@
 
 Mit der CHOST-Brücke läuft die CHOST-Zeitnahme in jedem Browser, auch in Safari auf iPhone und iPad.
 
-Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke ist ein kleiner ESP32-S3 in deinem WLAN, der den CHOST mit der Seite verbindet.
+Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke ist ein kleiner ESP32-S3 oder ESP32-C5 in deinem WLAN, der den CHOST mit der Seite verbindet.
 
 ![Die Seite der Brücke](screenshot.png)
 
@@ -10,7 +10,7 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 
 ## Was du brauchst
 
-- einen ESP32-S3 mit mindestens 4 MB Speicher
+- einen ESP32-S3 oder ESP32-C5 mit mindestens 4 MB Speicher, zum Beispiel den Seeed Studio XIAO ESP32-C5. Der braucht die beiliegende Antenne, ohne sie findet er kein WLAN.
 - ein USB-Kabel, das auch Daten überträgt
 - einen Computer mit Chrome oder Edge, nur zum Aufspielen
 - den CHOST im selben WLAN (2,4 GHz)
@@ -19,7 +19,7 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 
 ### 1. Firmware aufspielen
 
-1. Schließ den ESP32-S3 per USB an und öffne **[die Seite zum Aufspielen](https://endorfin.github.io/chost-bridge/)** in Chrome oder Edge.
+1. Schließ den ESP per USB an und öffne **[die Seite zum Aufspielen](https://endorfin.github.io/chost-bridge/)** in Chrome oder Edge.
 2. Klick auf „Aufspielen“ und wähl den ESP im Fenster des Browsers aus.
 
 War schon eine Brücke drauf, bleiben WLAN und Kopplungen erhalten.
@@ -47,10 +47,10 @@ Alle Versionen stehen unter [Releases](https://github.com/endorfin/chost-bridge/
 
 ## Wenn etwas nicht geht
 
-| Anzeige | Was hilft |
-| --- | --- |
-| „CHOST nicht gefunden“ | Prüf, ob der CHOST an ist und seine Adresse in den Einstellungen stimmt. |
-| „Kein Internet“ | Prüf deinen Router. |
+| Anzeige                | Was hilft                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| „CHOST nicht gefunden“ | Prüf, ob der CHOST an ist und seine Adresse in den Einstellungen stimmt.                             |
+| „Kein Internet“        | Prüf deinen Router.                                                                                  |
 | Seite nicht erreichbar | Findet die Brücke 30 Sekunden lang kein WLAN, öffnet sie wieder das Einrichtungs-WLAN aus Schritt 2. |
 
 Ohne die Seite geht es auch mit dem [esptool](https://espressif.github.io/esptool-js/): [`chost-bridge-setup.bin`](https://github.com/endorfin/chost-bridge/releases/latest/download/chost-bridge-setup.bin) an Adresse `0x0` aufspielen. Das löscht WLAN und Kopplungen.
