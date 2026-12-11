@@ -53,6 +53,9 @@ function pieces(image, erase) {
   return ranges.map(([from, to]) => ({ address: from, data: image.slice(from, to) }))
 }
 
+// "4MB" or "512KB", as esptool names it
+const bytes = (size) => parseInt(size) * (size.endsWith('MB') ? 1024 * 1024 : 1024)
+
 export async function flash(port, image, { erase, onStart, onProgress }) {
   const transport = new Transport(port, false)
   const silent = { clean() {}, write() {}, writeLine() {} }
@@ -66,6 +69,8 @@ export async function flash(port, image, { erase, onStart, onProgress }) {
     }
     const chip = loader.chip.CHIP_NAME
     if (chip !== 'ESP32-S3') throw new Problem('chip', chip)
+    const size = await loader.detectFlashSize()
+    if (size && bytes(size) < image.length) throw new Problem('size', size.replace(/\D/, ' $&'))
 
     const parts = pieces(image, erase)
     const total = parts.reduce((sum, { data }) => sum + data.length, 0)

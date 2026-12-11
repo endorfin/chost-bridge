@@ -5,6 +5,7 @@ const PROBLEMS = {
   silent:
     'Der ESP antwortet nicht. Halt BOOT gedrückt, drück kurz RESET, lass BOOT los und versuch es nochmal.',
   chip: 'Die Brücke braucht einen ESP32-S3. Angeschlossen ist ein anderer Chip: ',
+  size: 'Die Brücke braucht 4 MB Speicher. Der angeschlossene ESP hat nur ',
   lost: 'Die Verbindung ist abgebrochen. Prüf das Kabel und versuch es nochmal.',
   firmware: 'Die Firmware ließ sich nicht laden. Prüf dein Internet.'
 }
@@ -89,7 +90,7 @@ async function go() {
   } catch (error) {
     console.error(error)
     const kind = error instanceof Problem ? error.kind : 'lost'
-    at('problem').textContent = PROBLEMS[kind] + (kind === 'chip' ? error.detail : '')
+    at('problem').textContent = PROBLEMS[kind] + (error.detail ?? '')
     show('failed')
   }
 }
