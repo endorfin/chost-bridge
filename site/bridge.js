@@ -124,12 +124,25 @@ export async function flash(port, { erase, onStart, onProgress }) {
   }
 }
 
+// A restart brings the C5 back as a new port, the one from before stays lost.
+async function returned(port) {
+  if (port.connected !== false) return port
+  const { usbVendorId, usbProductId } = port.getInfo()
+  const ports = await navigator.serial.getPorts()
+  const same = (other) =>
+    other.connected &&
+    other.getInfo().usbVendorId === usbVendorId &&
+    other.getInfo().usbProductId === usbProductId
+  return ports.find(same) ?? port
+}
+
 // Follows what the bridge reports over USB until it is in the WLAN.
 export async function follow(port, { onSetup, onOnline, stopped }) {
   let reset = true
   while (!stopped()) {
     let reader
     try {
+      port = await returned(port)
       await port.open({ baudRate: 115200 })
       if (reset) {
         await port.setSignals({ dataTerminalReady: false, requestToSend: true })
