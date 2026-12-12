@@ -6,8 +6,6 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 
 ![Die Seite der Brücke](screenshot.png)
 
-> Die Brücke ist noch im Test. Im [Carrera Hybrid Racing Club](https://carrera-hybrid-racing-club.de) ist sie noch nicht für alle Mitglieder freigeschaltet.
-
 ## Was du brauchst
 
 - einen ESP32-S3 oder ESP32-C5 mit mindestens 4 MB Speicher, zum Beispiel den Seeed Studio XIAO ESP32-C5.
