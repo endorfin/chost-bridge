@@ -26,6 +26,10 @@ War schon eine Brücke drauf, bleiben WLAN und Kopplungen erhalten.
 
 ### 2. Mit dem WLAN verbinden
 
+Nach dem Aufspielen fragt die Seite nach deinem WLAN, dem Kennwort und der Adresse des CHOST. Klick auf „Verbinden“, die Brücke bekommt die Daten über das USB-Kabel.
+
+Erscheint das Formular nicht, oder willst du es lieber am Handy machen, geht es über das WLAN der Brücke:
+
 1. Die Seite zeigt dir Name und Kennwort eines WLANs, das die Brücke geöffnet hat. Verbinde dich damit.
 2. Öffne die Einrichtung unter <http://192.168.4.1>.
 3. Trag dein WLAN, das Kennwort und die Adresse des CHOST ein und klick auf „Speichern und neu starten“.

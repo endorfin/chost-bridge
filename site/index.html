@@ -120,6 +120,39 @@
             <input id="erase" type="checkbox" />WLAN und Kopplungen löschen, falls schon eine Brücke
             drauf ist
           </label>
+          <div class="choice" role="group" aria-label="Weg der Einrichtung" data-at="wifi setup">
+            <button type="button" data-way="wifi">Hier eintragen</button>
+            <button type="button" data-way="setup">Über das WLAN der Brücke</button>
+          </div>
+          <form id="wifi-form" class="stack" data-at="wifi">
+            <p id="wifi-problem" class="warn" hidden></p>
+            <label class="field"
+              >WLAN
+              <input
+                id="wifi-name"
+                maxlength="32"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+            /></label>
+            <label class="field"
+              >Kennwort
+              <input id="wifi-password" type="password" maxlength="64" autocomplete="off"
+            /></label>
+            <label class="check"><input id="wifi-reveal" type="checkbox" />Kennwort anzeigen</label>
+            <label class="field"
+              >Adresse des CHOST
+              <input
+                id="wifi-host"
+                maxlength="63"
+                placeholder="chost-a5fffe.local"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+            /></label>
+            <button data-at="wifi">Verbinden</button>
+          </form>
+          <progress data-at="joining" aria-label="Bitte warten"></progress>
           <dl class="login" data-at="setup">
             <div>
               <dt>WLAN</dt>

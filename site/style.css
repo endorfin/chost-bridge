@@ -210,6 +210,41 @@ progress {
   font-variant-numeric: tabular-nums;
   user-select: all;
 }
+.field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  color: var(--mute);
+}
+.field input {
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--well);
+}
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: var(--well);
+}
+.choice button {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--mute);
+  background: none;
+}
+.choice button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--shade);
+}
 .warn {
   padding: 0.875rem 1rem;
   border-radius: 0.875rem;
