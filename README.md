@@ -1,6 +1,6 @@
 # CHOST-Brücke
 
-Mit der CHOST-Brücke läuft die CHOST-Zeitnahme in jedem Browser, auch in Safari auf iPhone und iPad.
+Mit der CHOST-Brücke läuft die CHOST-Zeitnahme des [Carrera Hybrid Racing Club](https://carrera-hybrid-racing-club.de) in jedem Browser, auch in Safari auf iPhone und iPad.
 
 Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke ist ein kleiner ESP32-S3 oder ESP32-C5 in deinem WLAN, der den CHOST mit der Seite verbindet.
 
