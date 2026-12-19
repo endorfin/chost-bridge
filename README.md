@@ -4,7 +4,7 @@ Mit der CHOST-Brücke läuft die CHOST-Zeitnahme des [Carrera Hybrid Racing Club
 
 Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke ist ein kleiner ESP32-S3 oder ESP32-C5 in deinem WLAN, der den CHOST mit der Seite verbindet.
 
-![Die Seite der Brücke](screenshot.png)
+![Die Seite der Brücke](screenshots/bridge.png)
 
 ## Was du brauchst
 
@@ -20,17 +20,23 @@ Ohne sie erreicht eine Webseite den CHOST nur in Chrome und Edge. Die Brücke is
 1. Schließ den ESP per USB an und öffne **[die Seite zum Aufspielen](https://endorfin.github.io/chost-bridge/)** in Chrome oder Edge.
 2. Klick auf „Aufspielen“ und wähl den ESP im Fenster des Browsers aus.
 
+![Die Seite zum Aufspielen](screenshots/flash.png)
+
 War schon eine Brücke drauf, bleiben WLAN und Kopplungen erhalten.
 
 ### 2. Mit dem WLAN verbinden
 
 Nach dem Aufspielen fragt die Seite nach deinem WLAN, dem Kennwort und der Adresse des CHOST. Klick auf „Verbinden“, die Brücke bekommt die Daten über das USB-Kabel.
 
+![WLAN über das USB-Kabel eintragen](screenshots/wifi-usb.png)
+
 Erscheint das Formular nicht, oder willst du es lieber am Handy machen, geht es über das WLAN der Brücke:
 
 1. Die Seite zeigt dir Name und Kennwort eines WLANs, das die Brücke geöffnet hat. Verbinde dich damit.
 2. Öffne die Einrichtung unter <http://192.168.4.1>.
-3. Trag dein WLAN, das Kennwort und die Adresse des CHOST ein und klick auf „Speichern und neu starten“.
+3. Klick neben „WLAN“ auf „Suchen“ und wähl dein WLAN aus der Liste, oder tipp den Namen ein. Trag das Kennwort und die Adresse des CHOST ein und klick auf „Speichern und neu starten“.
+
+![WLAN auf der Seite der Brücke suchen](screenshots/wifi-scan.png)
 
 ### 3. Koppeln
 
@@ -39,9 +45,13 @@ Erscheint das Formular nicht, oder willst du es lieber am Handy machen, geht es 
 3. Drück in der App und auf der Seite der Brücke auf „Koppeln“.
 4. Zeigen beide denselben Code, klick auf „Code stimmt, erlauben“.
 
+![Eine App möchte zugreifen](screenshots/pairing.png)
+
 ## Aktualisieren
 
 Gibt es eine neue Version, zeigt die Seite der Brücke sie an. Klick auf „Installieren“, das dauert etwa eine Minute. WLAN und Kopplungen bleiben erhalten. Von selbst aktualisiert sich die Brücke nie.
+
+![Eine neue Version ist da](screenshots/update.png)
 
 Läuft die neue Version nicht richtig, kehrt die Brücke zur alten zurück.
 
